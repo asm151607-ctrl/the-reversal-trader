@@ -1,53 +1,210 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Trading Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Study Platform</title>
 <style>
-  body { font-family: sans-serif; background: #111; color: #fff; padding: 20px; }
-  .hidden { display: none; }
-  .box { background: #222; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
-  input, button { padding: 10px; margin: 5px 0; width: 100%; box-sizing: border-box; }
-  button { background: #007bff; color: white; border: none; cursor: pointer; }
+  :root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #f59e0b;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+  }
+  .hidden { display: none !important; }
+  
+  /* Auth Screen */
+  #auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .auth-card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 400px;
+  }
+  .auth-card h2 { margin-top: 0; color: var(--text-main); text-align: center; }
+  .auth-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    background: #0f172a;
+    color: white;
+    box-sizing: border-box;
+  }
+  .auth-card button {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .auth-card button:hover { background: var(--primary-hover); }
+
+  /* Dashboard Layout */
+  .navbar {
+    background: var(--card-bg);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+  }
+  .nav-links button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .nav-links button.active, .nav-links button:hover {
+    color: var(--text-main);
+    border-bottom: 2px solid var(--primary);
+  }
+  .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+
+  /* Live Section */
+  .live-banner {
+    background: linear-gradient(135deg, #1e3a8a, #312e81);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 2rem;
+    border: 1px solid var(--primary);
+  }
+  .live-pill {
+    background: #ef4444;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+
+  /* Courses Grid */
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .course-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #334155;
+    transition: transform 0.2s;
+  }
+  .course-card:hover { transform: translateY(-5px); }
+  .course-img {
+    height: 150px;
+    background: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: var(--text-muted);
+  }
+  .course-info { padding: 1.5rem; }
+  .course-info h3 { margin: 0 0 0.5rem 0; }
+  .course-info p { color: var(--text-muted); font-size: 0.9rem; }
+  .btn-join {
+    display: inline-block;
+    width: 100%;
+    padding: 10px;
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-top: 1rem;
+  }
 </style>
 </head>
 <body>
 
-<!-- Login Section -->
-<div id="auth-section" class="box">
-
-  <h2>Login / Signup</h2>
-
-  <input type="text" id="username" placeholder="Username">
-  <button onclick="login()">Enter App</button>
+<!-- Login -->
+<div id="auth-section">
+  <div class="auth-card">
+    <h2>Student Portal</h2>
+    <input type="text" id="username" placeholder="Enter your name">
+    <button onclick="login()">Sign In</button>
+  </div>
 </div>
 
-<!-- Main Dashboard -->
-<div id="app-section" class="box hidden">
-  <button onclick="logout()">Logout</button>
-  <h3>Welcome, <span id="user-display"></span></h3>
-
-  <!-- Courses & Live -->
-  <div class="box">
-    <h4>Live Class & Courses</h4>
-    <p>Live: BTC/USDT analysis in progress</p>
-    <button>Join Live Stream</button>
+<!-- Main App -->
+<div id="app-section" class="hidden">
+  <div class="navbar">
+    <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">LiveStudy</div>
+    <div class="nav-links">
+      <button class="active" onclick="switchTab('courses')">Courses</button>
+      <button onclick="switchTab('live')">Live Class</button>
+      <button onclick="logout()">Logout</button>
+    </div>
   </div>
 
-  <!-- PnL Tracker -->
-  <div class="box">
-    <h4>Live Crypto & PnL</h4>
-    <p>Live BTC Price: <span id="btc-price">$65,200</span></p>
-    <p>Calculated PnL: <span id="pnl-display" style="color: #0f0;">+$1,250</span></p>
-    <input type="number" id="pnl-input" placeholder="Enter realized PnL">
-    <button onclick="updatePnL()">Update PnL</button>
-  </div>
+  <div class="container">
+    <!-- Live Tab -->
+    <div id="tab-live" class="hidden">
+      <div class="live-banner">
+        <span class="live-pill">LIVE NOW</span>
+        <h2>Mathematics Foundation Batch</h2>
+        <p>Join the ongoing session with interactive doubt solving</p>
+        <button class="btn-join" style="max-width: 200px; margin-top: 1.5rem;">Launch Video Player</button>
+      </div>
+    </div>
 
-  <!-- Daily Journal -->
-  <div class="box">
-    <h4>Daily Journal</h4>
-    <textarea id="journal-input" placeholder="Write trade notes..." style="width:100%; height:80px;"></textarea>
-    <button onclick="addJournal()">Save Entry</button>
-    <ul id="journal-list"></ul>
+    <!-- Courses Tab -->
+    <div id="tab-courses">
+      <h2 style="margin-bottom: 1.5rem;">Your Enrolled Courses</h2>
+      <div class="course-grid">
+        <div class="course-card">
+          <div class="course-img">MATH MHT-CET</div>
+          <div class="course-info">
+            <h3>Complete Maths Mastery</h3>
+            <p>Algebra, Calculus & Geometry for entrance exams.</p>
+            <a href="#" class="btn-join">Access Content</a>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-img">PHYSICS CRASH COURSE</div>
+          <div class="course-info">
+            <h3>Physics Concept Builder</h3>
+            <p>Numerical problem solving and theory sessions.</p>
+            <a href="#" class="btn-join">Access Content</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -55,7 +212,6 @@
   function login() {
     const user = document.getElementById('username').value;
     if(user) {
-      document.getElementById('user-display').innerText = user;
       document.getElementById('auth-section').classList.add('hidden');
       document.getElementById('app-section').classList.remove('hidden');
     }
@@ -66,18 +222,18 @@
     document.getElementById('app-section').classList.add('hidden');
   }
 
-  function updatePnL() {
-    const val = document.getElementById('pnl-input').value;
-    document.getElementById('pnl-display').innerText = '$' + val;
-  }
-
-  function addJournal() {
-    const text = document.getElementById('journal-input').value;
-    if(text) {
-      const li = document.createElement('li');
-      li.innerText = new Date().toLocaleDateString() + ": " + text;
-      document.getElementById('journal-list').appendChild(li);
-      document.getElementById('journal-input').value = '';
+  function switchTab(tab) {
+    document.getElementById('tab-live').classList.add('hidden');
+    document.getElementById('tab-courses').classList.add('hidden');
+    
+    document.querySelector('.nav-links .active').classList.remove('active');
+    
+    if(tab === 'live') {
+      document.getElementById('tab-live').classList.remove('hidden');
+      event.target.classList.add('active');
+    } else {
+      document.getElementById('tab-courses').classList.remove('hidden');
+      event.target.classList.add('active');
     }
   }
 </script>
